@@ -313,6 +313,8 @@ function AssetContent({ query }: { query: ReturnType<typeof assetFromSearch> }) 
       ) : null}
       <p className="sub">
         <Link href={`/asset/history/?sac=${asset.sac}`}>History</Link>
+        {" · "}
+        <Link href={`/asset/certificate/?sac=${encodeURIComponent(asset.sac)}`}>Certificate</Link>
       </p>
       <LiveUpdates sac={asset.sac} onRefresh={refresh} />
       <WatchButton sac={asset.sac} code={asset.code} bps={c?.bps} status={status} />

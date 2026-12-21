@@ -492,7 +492,8 @@ main {
   justify-content: space-between;
   align-items: center;
 }
-.indexer-status {
+.indexer-status,
+.rpc-status {
   display: inline-flex;
   align-items: center;
   gap: 6px;
