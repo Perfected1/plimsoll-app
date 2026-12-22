@@ -19,6 +19,7 @@ const NAV = [
   { href: "/", label: "Assets" },
   { href: "/reporters/", label: "Reporters" },
   { href: "/mainnet/", label: "Mainnet watch" },
+  { href: "/analytics/", label: "Analytics" },
   { href: "/report/", label: "Post a report" },
   { href: "/list/", label: "List an asset" },
   { href: "/integrate/", label: "Integrate" },
@@ -152,17 +153,6 @@ export function Header() {
           ) : null}
         </form>
         <SearchPalette />
-        <button
-          ref={button}
-          type="button"
-          className="nav-toggle secondary"
-          aria-expanded={open}
-          aria-controls="site-nav"
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? "Close" : "Menu"}
-          <span className="sr-only"> navigation</span>
-        </button>
         <div className="header-actions">
           <ThemeToggle />
           <button
