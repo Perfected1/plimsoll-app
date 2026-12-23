@@ -8,6 +8,24 @@ format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Simulation mode: `PlimsollContracts.simulate(xdrOrOperation, opts?)`,
+  `simulatePrepared(xdr)` and `simulateOperation(op, opts?)` dry-run a
+  transaction through Soroban RPC without signing or broadcasting it. The
+  result carries `ok`, the decoded native `result`, `error`, `minResourceFee`,
+  `auth` and `events`. Available on every `ContractClient`, including
+  `CoveredVaultClient`.
+- Offline cache: `OfflineCoverageCache` stores successful `coverage` reads in
+  IndexedDB and serves the last-known reading with `fromCache: true` when the
+  live read fails. Includes `IndexedDbStore`, `MemoryStore` and the `OfflineStore`
+  interface for custom storage.
+- Pagination: `collectPages(fetchPage, { maxPages? })` walks any cursor-paginated
+  query with cursor-regression and page-cap guards; `collectReporterReports`
+  wraps reporter history paging; `IndexerClient.reporterReportsAll(address, query?, opts?)`
+  and its `allReporterReports` alias fetch every page of a reporter's history.
+- Request deduplication: `RequestDeduplicator` merges concurrent identical
+  asynchronous calls. `IndexerClient` GET requests, `PlimsollContracts` /
+  `CoveredVaultClient` contract reads and `RpcCache` misses now share one
+  in-flight request per identical query.
 - Transaction builder composability: `PlimsollContracts.transaction(source)`
   chains writes (`listAsset`, `postReserve`, `disputeReport`, `setReporter`,
   `revoke`, `deploySac`, or raw operations via `addOperation`) and `build()`
